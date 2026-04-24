@@ -24,6 +24,29 @@ vcpkg_installed/
 # Misc local artifacts
 *.nupkg
 
+# CMake / Qt build outputs (changmenQtSuite)
+changmenQtSuite/build*/
+changmenQtSuite/**/CMakeFiles/
+changmenQtSuite/**/CMakeCache.txt
+changmenQtSuite/**/cmake_install.cmake
+changmenQtSuite/**/Makefile
+changmenQtSuite/**/.qt/
+changmenQtSuite/**/*_autogen/
+changmenQtSuite/**/*.obj
+changmenQtSuite/**/*.obj.d
+changmenQtSuite/**/*.a
+changmenQtSuite/**/*.exe
+changmenQtSuite/**/*.dll
+changmenQtSuite/**/*.pdb
+changmenQtSuite/**/*.ilk
+changmenQtSuite/**/*.log
+changmenQtSuite/**/*.tlog
+changmenQtSuite/changmen_findings.jsonl
+
+# Local findings/outbox artifacts
+**/*findings*.jsonl
+**/*outbox*.jsonl
+
 # Optional cloud/backend directory (not part of OSS repo)
 cloud/node_modules/
 cloud/data/
