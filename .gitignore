@@ -1,0 +1,29 @@
+.vs
+.vscode
+
+# Visual Studio / MSBuild outputs
+bin/
+obj/
+x64/
+**/*.user
+**/*.suo
+**/*.VC.db
+**/*.VC.VC.opendb
+**/*.ipch
+**/*.pdb
+**/*.ilk
+**/*.log
+**/*.tlog
+
+# NuGet packages (packages.config restore output)
+packages/
+
+# vcpkg manifest mode install output
+vcpkg_installed/
+
+# Misc local artifacts
+*.nupkg
+
+# Optional cloud/backend directory (not part of OSS repo)
+cloud/node_modules/
+cloud/data/

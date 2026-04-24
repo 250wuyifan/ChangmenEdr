@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "policyReloadIntervalMs": 1000,
+  "findingDedupeWindowSec": 20,
+  "chainWindowSec": 20,
+  "chainCriticalScore": 90,
+  "chainHighScore": 70,
+  "w_remoteVmWrite": 35,
+  "w_protectWx": 30,
+  "w_remoteThread": 35,
+  "w_apcQueue": 20,
+  "w_setContext": 35,
+  "w_vadMismatch": 20,
+  "trustedPublishers": [
+    "Microsoft Windows",
+    "Microsoft Corporation",
+    "VMware, Inc."
+  ],
+  "rules": {
+    "VAD tree image base mismatch (hollowing/tampering)": { "enabled": true, "score": 15 },
+    "Direct syscall source anomaly (RIP out of ntdll)": { "enabled": true, "score": 5 },
+    "Syscall stack return anomaly (possible stack spoofing)": { "enabled": true, "score": 5 },
+    "RET-gadget syscall origin anomaly (CET/stack evasion hint)": { "enabled": true, "score": 5 },
+    "Potential DLL hijack (path/name/signature correlation)": { "enabled": true, "score": 20 },
+    "DLL hijack precursor from minifilter stage": { "enabled": true, "score": 12 }
+  },
+  "allow": [
+    {
+      "id": "downrank_microsoft_system32",
+      "action": "downrank",
+      "imagePathRegex": "\\\\Windows\\\\System32\\\\.*\\.exe$",
+      "isMicrosoft": "true"
+    },
+    {
+      "id": "downrank_vmware_syscall_noise",
+      "action": "downrank",
+      "publisherRegex": "VMware",
+      "rule": "Syscall stack return anomaly|RET-gadget syscall origin anomaly|Direct syscall source anomaly"
+    },
+    {
+      "id": "downrank_microsoft_nonremote_syscall_noise",
+      "action": "downrank",
+      "isMicrosoft": "true",
+      "isRemote": "false",
+      "rule": "Syscall stack return anomaly|RET-gadget syscall origin anomaly|Direct syscall source anomaly"
+    }
+  ],
+  "deny": [
+    {
+      "id": "suppress_svchost_vad",
+      "action": "suppress",
+      "rule": "VAD tree image base mismatch",
+      "imagePathRegex": "\\\\Windows\\\\System32\\\\svchost\\.exe$"
+    },
+    {
+      "id": "suppress_ms_system32_stack_noise_nonremote",
+      "action": "suppress",
+      "rule": "Syscall stack return anomaly|RET-gadget syscall origin anomaly",
+      "isMicrosoft": "true",
+      "isRemote": "false",
+      "imagePathRegex": "\\\\Windows\\\\System32\\\\.*\\.exe$"
+    },
+    {
+      "id": "suppress_vmware_stack_noise_nonremote",
+      "action": "suppress",
+      "rule": "Syscall stack return anomaly|RET-gadget syscall origin anomaly",
+      "publisherRegex": "VMware",
+      "isRemote": "false"
+    },
+    {
+      "id": "suppress_unsigned_nonremote_stack_noise",
+      "action": "suppress",
+      "rule": "Syscall stack return anomaly|RET-gadget syscall origin anomaly",
+      "isSigned": "false",
+      "isRemote": "false"
+    },
+    {
+      "id": "suppress_direct_syscall_noise_nonremote_ms",
+      "action": "suppress",
+      "rule": "Direct syscall source anomaly",
+      "isMicrosoft": "true",
+      "isRemote": "false",
+      "imagePathRegex": "\\\\Windows\\\\System32\\\\.*\\.exe$"
+    },
+    {
+      "id": "suppress_direct_syscall_noise_nonremote_vmware",
+      "action": "suppress",
+      "rule": "Direct syscall source anomaly",
+      "publisherRegex": "VMware",
+      "isRemote": "false"
+    }
+  ]
+}
+

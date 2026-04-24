@@ -1,0 +1,69 @@
+;;;
+;;; Filter.inf (Minifilter model)
+;;;
+
+[Version]
+Signature = "$Windows NT$"
+Class = "ActivityMonitor"
+ClassGuid = {b86dff51-a31e-4bac-b3cf-e8cfe75c9fc2}
+Provider = %ManufacturerName%
+DriverVer = 04/19/2026,12.0.0.0
+CatalogFile = ChangmenFilter.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 12
+MiniFilter.DriverFiles = 12
+
+[DefaultInstall.NTamd64]
+OptionDesc = %ServiceDescription%
+CopyFiles = MiniFilter.DriverFiles
+
+[DefaultInstall.NTamd64.Services]
+AddService = %ServiceName%,,MiniFilter.Service
+
+[DefaultUninstall.NTamd64]
+DelFiles = MiniFilter.DriverFiles
+LegacyUninstall = 1
+
+[DefaultUninstall.NTamd64.Services]
+DelService = %ServiceName%,0x200
+
+[MiniFilter.Service]
+DisplayName = %ServiceName%
+Description = %ServiceDescription%
+ServiceBinary = %12%\%DriverName%.sys
+Dependencies = "FltMgr"
+ServiceType = 2
+StartType = 2
+ErrorControl = 1
+LoadOrderGroup = "FSFilter Activity Monitor"
+AddReg = MiniFilter.AddRegistry
+
+[MiniFilter.AddRegistry]
+HKR,"Parameters","DebugFlags",0x00010001,0x0
+HKR,"Parameters","SupportedFeatures",0x00010001,0x3
+;; InfVer/stampinf (error 1323): instance keys must be under Parameters\Instances, not HKR,"Instances",...
+HKR,"Parameters\Instances","DefaultInstance",0x00000000,%DefaultInstance%
+HKR,"Parameters\Instances\"%Instance1.Name%,"Altitude",0x00000000,%Instance1.Altitude%
+HKR,"Parameters\Instances\"%Instance1.Name%,"Flags",0x00010001,%Instance1.Flags%
+
+[MiniFilter.DriverFiles]
+%DriverName%.sys
+
+[SourceDisksFiles]
+ChangmenFilter.sys = 1,
+
+[SourceDisksNames]
+1 = %DiskId1%,,,
+
+[Strings]
+ManufacturerName = "Changmen"
+ServiceDescription = "Changmen filesystem minifilter (telemetry port)"
+ServiceName = "ChangmenFilter"
+DriverName = "ChangmenFilter"
+DiskId1 = "ChangmenFilter installation disk"
+DefaultInstance = "ChangmenFilter Instance"
+Instance1.Name = "ChangmenFilter Instance"
+Instance1.Altitude = "369100"
+Instance1.Flags = 0x0

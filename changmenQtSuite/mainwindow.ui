@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1120</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>CHANGMEN Console</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_root">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab_dashboard">
+       <attribute name="title">
+        <string>总览</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_dashboard">
+        <item>
+         <widget class="QGroupBox" name="group_overviewSafety">
+          <property name="title">
+           <string>安全状态</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_overviewSafety">
+           <item>
+            <widget class="QLabel" name="label_overviewSafetyIcon">
+             <property name="text">
+              <string>✓</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_overviewSafetyTitle">
+             <property name="text">
+              <string>当前十分安全</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_overviewPendingCount">
+             <property name="text">
+              <string>无待处置事件</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignCenter</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="group_driverStatus">
+          <property name="title">
+           <string>驱动加载状态</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_driverStatus">
+           <item>
+            <widget class="QLabel" name="label_driverStatusMain">
+             <property name="text">
+              <string>等待检测…</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="label_driverStatusDetail">
+             <property name="text">
+              <string>请先配置并启动 Agent</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_overview">
+       <attribute name="title">
+        <string>配置</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_overview">
+        <item>
+         <widget class="QGroupBox" name="group_agent">
+          <property name="title">
+           <string>Agent 控制</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_agent">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_agentPath">
+             <property name="text">
+              <string>ChangmenAgent.exe</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="edit_agentExePath"/>
+           </item>
+           <item row="0" column="2">
+            <widget class="QPushButton" name="btn_browseAgentExe">
+             <property name="text">
+              <string>浏览…</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_findingsPath">
+             <property name="text">
+              <string>findings.jsonl</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="edit_findingsPath"/>
+           </item>
+           <item row="1" column="2">
+            <widget class="QPushButton" name="btn_browseFindings">
+             <property name="text">
+              <string>浏览…</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_policyPath">
+             <property name="text">
+              <string>local_policy.json</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="edit_policyPath"/>
+           </item>
+           <item row="2" column="2">
+            <widget class="QPushButton" name="btn_openPolicyFolder">
+             <property name="text">
+              <string>打开目录</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QCheckBox" name="chk_localOnly">
+             <property name="text">
+              <string>仅本地（--local-only）</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QPushButton" name="btn_startAgent">
+             <property name="text">
+              <string>启动</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QPushButton" name="btn_stopAgent">
+             <property name="text">
+              <string>停止</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="2">
+            <widget class="QPushButton" name="btn_restartAgent">
+             <property name="text">
+              <string>重启</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="group_status">
+          <property name="title">
+           <string>状态</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_status">
+           <item>
+            <widget class="QLabel" name="label_agentState">
+             <property name="text">
+              <string>Agent: 未运行</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPlainTextEdit" name="text_agentLog">
+             <property name="readOnly">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_findings">
+       <attribute name="title">
+        <string>告警</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_findings">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_filters">
+          <item>
+           <widget class="QLabel" name="label_filterSev">
+            <property name="text">
+             <string>Severity</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="combo_severity">
+            <item>
+             <property name="text">
+              <string>all</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>critical</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>high</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>medium</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>low</string>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_filterPid">
+            <property name="text">
+             <string>PID</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="edit_pidFilter">
+            <property name="placeholderText">
+             <string>例如 4528</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="edit_textFilter">
+            <property name="placeholderText">
+             <string>搜索 rule/summary/reasons…</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_clearFindings">
+            <property name="text">
+             <string>清空列表</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QSplitter" name="splitter_findings">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <widget class="QTableWidget" name="table_findings">
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <property name="selectionMode">
+            <enum>QAbstractItemView::SingleSelection</enum>
+           </property>
+           <property name="editTriggers">
+            <set>QAbstractItemView::NoEditTriggers</set>
+           </property>
+          </widget>
+          <widget class="QPlainTextEdit" name="text_findingDetail">
+           <property name="readOnly">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_policy">
+       <attribute name="title">
+        <string>策略</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_policy">
+        <item>
+         <widget class="QLabel" name="label_policyHelp">
+          <property name="text">
+           <string>策略文件 local_policy.json 支持热更新（默认 2 秒）。建议先从 downrank 开始，再逐步加 suppress。</string>
+          </property>
+          <property name="wordWrap">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_policyBtns">
+          <item>
+           <widget class="QPushButton" name="btn_writeExamplePolicy">
+            <property name="text">
+             <string>写入示例策略到默认路径</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btn_openPolicy">
+            <property name="text">
+             <string>打开策略文件</string>
+             </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPlainTextEdit" name="text_policyPreview">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_process">
+       <attribute name="title">
+        <string>进程管理</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_process">
+        <item>
+         <widget class="QLabel" name="label_processHint">
+          <property name="text">
+           <string>进程管理模块加载中…</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>18</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

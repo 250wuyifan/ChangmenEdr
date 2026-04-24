@@ -1,0 +1,55 @@
+;
+; ChangmenDriver.inf -- CHANGMEN kernel driver installation
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = ChangmenDriver.cat
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+ChangmenDriver.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64.10.0...16299
+
+[Standard.NTamd64.10.0...16299]
+%ChangmenDriver.DeviceDesc% = ChangmenDriver_Device, Root\ChangmenDriver
+
+[ChangmenDriver_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+ChangmenDriver.sys
+
+[ChangmenDriver_Device.NT.Services]
+AddService = ChangmenDriver,%SPSVCINST_ASSOCSERVICE%, ChangmenDriver_Service_Inst
+
+[ChangmenDriver_Service_Inst]
+DisplayName    = %ChangmenDriver.SVCDESC%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\ChangmenDriver.sys
+
+[ChangmenDriver_Device.NT.Wdf]
+KmdfService = ChangmenDriver, ChangmenDriver_wdfsect
+
+[ChangmenDriver_wdfsect]
+KmdfLibraryVersion = 1.15
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName = "CHANGMEN"
+DiskName = "CHANGMEN Driver Installation Disk"
+ChangmenDriver.DeviceDesc = "CHANGMEN Kernel Driver"
+ChangmenDriver.SVCDESC = "CHANGMEN ChangmenDriver Service"
